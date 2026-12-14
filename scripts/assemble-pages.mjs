@@ -48,8 +48,8 @@ const html = `<!doctype html>
     <h1>Fragment-owned components: live demo</h1>
     <p>A component package ships its GraphQL fragment; the host writes the query. Made-up data, in-memory graph, no network.</p>
     <ul>
-      <li><a href="./apollo/">Apollo host</a><p>Five steps with Apollo Client: composition, slots, alias clash, cache overwrite, combined check.</p></li>
-      <li><a href="./tanstack/">TanStack host</a><p>The same fragment with TanStack Router and Query: composition, slots, alias clash, and the cache contrast.</p></li>
+      <li><a href="./apollo/">Apollo host</a><p>Five steps with Apollo Client: composition, overrides, alias clash, cache overwrite, combined check.</p></li>
+      <li><a href="./tanstack/">TanStack host</a><p>The same fragment with TanStack Router and Query: composition, overrides, alias clash, and the cache contrast.</p></li>
     </ul>
   </body>
 </html>

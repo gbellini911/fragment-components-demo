@@ -49,23 +49,23 @@ describe('toHotelCardProps (fragment data -> display props)', () => {
   })
 })
 
-describe('HotelCard slots: undefined = default, null = suppress, node = host-supplied', () => {
-  const render = (slots?: Parameters<typeof HotelCard>[0]['slots']) =>
-    renderToStaticMarkup(createElement(HotelCard, { listing, slots }))
+describe('HotelCard overrides: undefined = default, null = suppress, node = host-supplied', () => {
+  const render = (overrides?: Parameters<typeof HotelCard>[0]['overrides']) =>
+    renderToStaticMarkup(createElement(HotelCard, { listing, overrides }))
 
-  it('renders every default part when no slot is given', () => {
+  it('renders every default part when no override is given', () => {
     const html = render()
-    expect(html).toContain('data-slot="image"')
-    expect(html).toContain('data-slot="price"')
+    expect(html).toContain('data-section="image"')
+    expect(html).toContain('data-section="price"')
     expect(html).toContain('$241')
     expect(html).toContain('Free Wi-Fi')
   })
 
-  it('suppresses a slot (and its wrapper) when it is null', () => {
+  it('suppresses a override (and its wrapper) when it is null', () => {
     const html = render({ price: null })
-    expect(html).not.toContain('data-slot="price"')
+    expect(html).not.toContain('data-section="price"')
     expect(html).not.toContain('$241')
-    expect(html).toContain('data-slot="image"') // the others keep their default
+    expect(html).toContain('data-section="image"') // the others keep their default
   })
 
   it('renders the host node instead of the default', () => {

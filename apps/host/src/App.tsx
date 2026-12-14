@@ -3,11 +3,11 @@ import { Basic } from './steps/Basic'
 import { CacheOverwrite } from './steps/CacheOverwrite'
 import { Clash } from './steps/Clash'
 import { CombinedCheck } from './steps/CombinedCheck'
-import { Slots } from './steps/Slots'
+import { Overrides } from './steps/Overrides'
 
 const TABS: Array<{ id: string; label: string; Component: ComponentType }> = [
   { id: 'basic', label: 'a. Basic', Component: Basic },
-  { id: 'slots', label: 'b. Slots', Component: Slots },
+  { id: 'overrides', label: 'b. Overrides', Component: Overrides },
   { id: 'clash', label: 'c. Clash', Component: Clash },
   { id: 'cache', label: 'd. Cache overwrite', Component: CacheOverwrite },
   { id: 'check', label: 'e. Combined check', Component: CombinedCheck },

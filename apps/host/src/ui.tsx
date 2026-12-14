@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { HotelCard, type HotelCardSlots } from '@fragment-demo/hotel-card'
+import { HotelCard, type HotelCardOverrides } from '@fragment-demo/hotel-card'
 import type { HostListing } from './hostQuery'
 
 export function Step({ title, notice, children }: { title: string; notice: string; children: ReactNode }) {
@@ -76,16 +76,16 @@ export function Panel({ title, tone, children }: { title: string; tone?: 'good' 
 /** A card plus the host's own line under it (built from the host's own `amenities(filter: LIST)`). */
 export function CardList({
   listings,
-  slotsFor,
+  overridesFor,
 }: {
   listings: HostListing[]
-  slotsFor?: (listing: HostListing) => HotelCardSlots | undefined
+  overridesFor?: (listing: HostListing) => HotelCardOverrides | undefined
 }) {
   return (
     <div className="cards">
       {listings.map((listing) => (
         <div className="cards__item" key={listing.hotelInfo.id}>
-          <HotelCard listing={listing} slots={slotsFor?.(listing)} />
+          <HotelCard listing={listing} overrides={overridesFor?.(listing)} />
           <p className="host-line">
             Host data: {listing.hotelInfo.amenities.length} amenities in total (
             {[...new Set(listing.hotelInfo.amenities.map((a) => a.category))].join(', ')})

@@ -2,7 +2,7 @@
 
 A small, self-contained demo of one idea: **a component package owns its data need, and the host owns the query.**
 
-- The `hotel-card` package ships its GraphQL fragment (`HotelCard_listing`), a mapper from fragment data to display props, and a React component with slots.
+- The `hotel-card` package ships its GraphQL fragment (`HotelCard_listing`), a mapper from fragment data to display props, and a React component with overrides.
 - The host app writes its own query, spreads `...HotelCard_listing`, appends the fragment text, and asks for its own fields too.
 - Five steps show what works, and what goes wrong (and how to catch it) when a component and a host share a query.
 - Two hosts run the same package fragment: one with **Apollo Client**, one with **TanStack Router + TanStack Query** (see "The TanStack host").
@@ -22,7 +22,7 @@ npm run build:pages    # build + assemble dist-pages/ for GitHub Pages
 
 Needs Node 20 or newer. Dependencies come from the public npm registry (see `.npmrc`). Pinned: `@apollo/client` 3.11.10, `@tanstack/react-query` 5.108.2, `@tanstack/react-router` 1.170.46; `graphql` is ^16.9.
 
-Steps are deep-linkable. Apollo host: `#basic`, `#slots`, `#clash`, `#cache`, `#check`. TanStack host: `#/basic`, `#/slots`, `#/clash`, `#/cache`.
+Steps are deep-linkable. Apollo host: `#basic`, `#overrides`, `#clash`, `#cache`, `#check`. TanStack host: `#/basic`, `#/overrides`, `#/clash`, `#/cache`.
 
 ## Live demo
 
@@ -36,7 +36,7 @@ The Pages build has an index page linking to both hosts (`/apollo/` and `/tansta
 packages/hotel-card/src
   fragment.ts       the fragment text, the package prefix, a deliberately broken variant (demo only)
   mapper.ts         fragment data -> display props (pure)
-  HotelCard.tsx     the component and its slots
+  HotelCard.tsx     the component and its overrides
   hotel-card.css    plain CSS, themeable with --hotel-card-* custom properties
 packages/demo-graph/src
   schema.ts         made-up hotel schema and sample data
@@ -53,7 +53,7 @@ apps/host/src
   hostQuery.ts      the host's query text
   scenarios.ts      the pass/fail scenarios for step e
   steps/            one file per demo step
-tests/              vitest: mapper and slots, composition, clash, cache overwrite, combined check, TanStack host
+tests/              vitest: mapper and overrides, composition, clash, cache overwrite, combined check, TanStack host
 scripts/assemble-pages.mjs   builds the dist-pages/ folder for GitHub Pages
 ```
 
@@ -64,7 +64,7 @@ scripts/assemble-pages.mjs   builds the dist-pages/ folder for GitHub Pages
 Four pages, each with a one-line "Notice":
 
 1. **Basic.** Cards from `useQuery`, with the query text shown. The fragment is plain text, so it works with any data library.
-2. **Slots.** The same hide/replace toggles as the Apollo host.
+2. **Overrides.** The same hide/replace toggles as the Apollo host.
 3. **Clash.** The same alias on/off toggle. Without the alias the whole query is rejected by GraphQL validation. This is a GraphQL rule, not an Apollo one, so TanStack hosts hit it too.
 4. **Cache.** Two `useQuery` calls ask `amenities(filter: LIST)` with different sub-fields (the same two queries as Apollo's step d). TanStack Query caches each whole response under its own query key, with no normalization, so both stay intact. The page shows that, and also what it costs: hotel 1 is stored in both entries as two separate objects. The overwrite problem is specific to normalized caches like Apollo's; TanStack Query avoids it but gives up shared, merged objects, so the same hotel fetched by two queries is stored twice.
 
@@ -82,11 +82,11 @@ Open the app and use the tabs left to right. Each step has a one-line "Notice" a
 - Point at `hotelCard_amenities: amenities(filter: TOP)`. Say: "The package prefixes any field that takes arguments. Remember this, it matters in step c."
 - Right: three cards. Under each card is a line from the host's own `amenities(filter: LIST)`, so one query served both.
 
-**b. Slots (1.5 min).**
+**b. Overrides (1.5 min).**
 - Tick **Hide price**: the price disappears (`null` = suppress).
 - Tick **Replace image**: the striped image is the host's own node.
 - Untick both: defaults come back (`undefined` = default from the fragment).
-- Say: "Customising the card never changes the query. The slot contract is the same for every slot."
+- Say: "Customising the card never changes the query. The contract is the same for every section of the card."
 
 **c. Clash (2 min).**
 - Start with the alias on: the query works.
@@ -109,7 +109,7 @@ Open the app and use the tabs left to right. Each step has a one-line "Notice" a
 
 **TanStack segment (about 3 min).** Open the TanStack host (`npm run dev:tanstack`, or the `/tanstack/` page of the live demo). Say: "Same package, different data library. Does the fragment idea depend on Apollo?"
 - **1. Basic (45 s).** Point at the query text and the three-line `useQuery` snippet. Say: "The fragment is plain text. The host appends it and runs it with graphql-js. Nothing in the package knows which library is used."
-- **2. Slots (30 s).** Tick **Hide price** and **Replace image**, then untick. Say: "The slot contract is the same; it never depended on the data library."
+- **2. Overrides (30 s).** Tick **Hide price** and **Replace image**, then untick. Say: "The override contract is the same; it never depended on the data library."
 - **3. Clash (45 s).** Untick **Fragment aliases its field**. Read the error. Say: "The query is rejected before it runs, so no Apollo is needed to hit this. It is a GraphQL rule, so the alias convention matters for every host." Tick it back on.
 - **4. Cache (1 min).** Point at the two queries, then at the panels: both are still readable, each has its own fields. Say: "The overwrite from step d does not happen here. That problem is specific to normalized caches like Apollo's. TanStack Query keeps each response whole under its query key." Then point at the second panel: "The price is that nothing is shared or merged. Hotel 1 is stored twice, as two separate objects."
 - Close with: "Different trade-off, not a better one. The fragment and the alias rule work the same either way."
