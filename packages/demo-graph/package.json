@@ -1,0 +1,13 @@
+{
+  "name": "@fragment-demo/graph",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Made-up hotel schema, an in-memory graph behind a custom ApolloLink, and the prefix + combined-query check.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@apollo/client": "3.11.10",
+    "graphql": "^16.9.0"
+  }
+}

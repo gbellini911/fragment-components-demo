@@ -1,0 +1,25 @@
+{
+  "name": "fragment-components-demo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live demo of fragment-owned components: a component package that owns its data need, composed into a host query. Made-up schema, in-memory graph, no network.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @fragment-demo/host",
+    "build": "npm run typecheck && npm run build -w @fragment-demo/host",
+    "preview": "npm run preview -w @fragment-demo/host",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.8.3",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}

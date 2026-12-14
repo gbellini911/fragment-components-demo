@@ -1,0 +1,387 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --text: #11141a;
+  --muted: #475066;
+  --border: #c3cad8;
+  --accent: #1d4ed8;
+  --accent-text: #ffffff;
+  --good: #0b6b37;
+  --good-bg: #dff5e8;
+  --bad: #a3180e;
+  --bad-bg: #fde6e3;
+  --code-bg: #0f172a;
+  --code-text: #e6edf7;
+  --code-hot: rgba(250, 204, 21, 0.3);
+  --code-hot-edge: #facc15;
+  --chip: #e6ebf6;
+
+  --hotel-card-bg: var(--surface);
+  --hotel-card-text: var(--text);
+  --hotel-card-muted: var(--muted);
+  --hotel-card-border: var(--border);
+  --hotel-card-chip: var(--chip);
+  --hotel-card-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #161b24;
+    --text: #f1f4f9;
+    --muted: #b4bdce;
+    --border: #3a4458;
+    --accent: #7aa2ff;
+    --accent-text: #0d1117;
+    --good: #6ee7a0;
+    --good-bg: #123524;
+    --bad: #ffb4aa;
+    --bad-bg: #3d1512;
+    --code-bg: #0a0f1a;
+    --chip: #263044;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.app {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.app__header p {
+  margin: 4px 0 20px;
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tab,
+.button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tab--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.tab:focus-visible,
+.button:focus-visible,
+.toggle input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.step h2 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.notice {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-left: 6px solid var(--accent);
+  background: var(--surface);
+  border-radius: 6px;
+  font-size: 1.1rem;
+}
+
+.notice__label {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.toggle input {
+  width: 26px;
+  height: 26px;
+  accent-color: var(--accent);
+}
+
+.toggle__text small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.75em;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.code {
+  margin: 0 0 16px;
+}
+
+.code figcaption {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.code pre {
+  margin: 0;
+  padding: 12px 0;
+  overflow-x: auto;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.code__line {
+  display: block;
+  padding: 0 16px;
+  border-left: 4px solid transparent;
+  white-space: pre;
+}
+
+.code__line--hot {
+  background: var(--code-hot);
+  border-left-color: var(--code-hot-edge);
+}
+
+.legend {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.host-line {
+  margin: 8px 2px 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.host-image {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: repeating-linear-gradient(45deg, #b45309, #b45309 14px, #d97706 14px, #d97706 28px);
+  color: #ffffff;
+  text-align: center;
+}
+
+.host-image strong {
+  font-size: 1.5rem;
+}
+
+.host-image span {
+  font-size: 0.8rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.badge--good {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.badge--bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.badge--neutral {
+  background: var(--chip);
+  color: var(--muted);
+}
+
+.panel {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+}
+
+.panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.panel p {
+  margin: 6px 0;
+}
+
+.panel .code {
+  margin: 10px 0 0;
+}
+
+.panel--good {
+  border-color: var(--good);
+}
+
+.panel--bad {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.error-text {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.scenarios {
+  display: grid;
+  gap: 20px;
+}
+
+.scenario {
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+}
+
+.scenario--pass {
+  border-color: var(--good);
+}
+
+.scenario--fail {
+  border-color: var(--bad);
+}
+
+.scenario header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.scenario h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.scenario p {
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+.checks {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  margin: 6px 0;
+}
+
+.check {
+  display: inline-block;
+  min-width: 3.2em;
+  padding: 0 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.8em;
+}
+
+.check--ok {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.check--bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.scenario .problem {
+  margin: 2px 0 2px 4.2em;
+  color: var(--bad);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.scenario summary {
+  cursor: pointer;
+  margin: 8px 0;
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 600;
+}

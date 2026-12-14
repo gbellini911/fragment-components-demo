@@ -1,0 +1,15 @@
+{
+  "name": "@fragment-demo/hotel-card",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A component that owns its data need: ships its GraphQL fragment, a mapper and a React component with slots.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "react": "^18.3.1"
+  }
+}
