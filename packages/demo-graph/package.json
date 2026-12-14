@@ -9,5 +9,9 @@
   "dependencies": {
     "@apollo/client": "3.11.10",
     "graphql": "^16.9.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts"
   }
 }
