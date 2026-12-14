@@ -1,0 +1,5 @@
+/* Everything else comes from the Apollo host's styles.css (imported in main.tsx). */
+a.tab {
+  text-decoration: none;
+  display: inline-block;
+}

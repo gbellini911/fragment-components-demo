@@ -10,8 +10,11 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @fragment-demo/host",
-    "build": "npm run typecheck && npm run build -w @fragment-demo/host",
+    "dev:tanstack": "npm run dev -w @fragment-demo/host-tanstack",
+    "build": "npm run typecheck && npm run build -w @fragment-demo/host && npm run build -w @fragment-demo/host-tanstack",
+    "build:pages": "npm run build && node scripts/assemble-pages.mjs",
     "preview": "npm run preview -w @fragment-demo/host",
+    "preview:tanstack": "npm run preview -w @fragment-demo/host-tanstack",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
