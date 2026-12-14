@@ -11,11 +11,11 @@ import {
 import { Basic } from './pages/Basic'
 import { CacheContrast } from './pages/CacheContrast'
 import { Clash } from './pages/Clash'
-import { Slots } from './pages/Slots'
+import { Overrides } from './pages/Overrides'
 
 const TABS = [
   { to: '/basic', label: '1. Basic' },
-  { to: '/slots', label: '2. Slots' },
+  { to: '/overrides', label: '2. Overrides' },
   { to: '/clash', label: '3. Clash' },
   { to: '/cache', label: '4. Cache' },
 ] as const
@@ -59,11 +59,11 @@ const indexRoute = createRoute({
   },
 })
 const basicRoute = createRoute({ getParentRoute: () => rootRoute, path: '/basic', component: Basic })
-const slotsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/slots', component: Slots })
+const overridesRoute = createRoute({ getParentRoute: () => rootRoute, path: '/overrides', component: Overrides })
 const clashRoute = createRoute({ getParentRoute: () => rootRoute, path: '/clash', component: Clash })
 const cacheRoute = createRoute({ getParentRoute: () => rootRoute, path: '/cache', component: CacheContrast })
 
-const routeTree = rootRoute.addChildren([indexRoute, basicRoute, slotsRoute, clashRoute, cacheRoute])
+const routeTree = rootRoute.addChildren([indexRoute, basicRoute, overridesRoute, clashRoute, cacheRoute])
 
 // Hash history: the URL looks like #/basic, so it works on any static host (GitHub Pages) with no server rewrites.
 export const router = createRouter({ routeTree, history: createHashHistory() })
